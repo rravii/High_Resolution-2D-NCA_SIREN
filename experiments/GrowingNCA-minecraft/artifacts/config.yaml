@@ -1,0 +1,60 @@
+device: cuda:0
+experiment_name: GrowingNCA-minecraft
+experiment_path: experiments/GrowingNCA-minecraft
+logger:
+  backend: local
+loss:
+  image_loss_kwargs:
+    image_size:
+    - 512
+    - 512
+    l1_weight: 1.0
+    l2_weight: 1.0
+    lpips_weight: 1.0
+    padding:
+    - 128
+    - 128
+    premultiply_alpha: true
+    target_path: data/minecraft.png
+  image_loss_weight: 1.0
+  overflow_loss_weight: 100.0
+nca:
+  graft_initialization: null
+  nca_kwargs:
+    channels: 32
+    fc_dim: 256
+  output_type: s
+  type: GrowingNCA
+precision: float16
+renderer:
+  fs_shader: vanilla
+  padding: circular
+  scale_factor: 8
+siren:
+  activation: sin
+  disable: false
+  disable_coords: false
+  first_omega_0: 10.0
+  fx: linear
+  hidden_features: 64
+  hidden_layers: 2
+  hidden_omega_0: 10.0
+  num_frequencies: 1
+  outermost_linear: true
+task: growing_2d
+train:
+  batch_size: 6
+  epochs: 4000
+  inject_seed_interval: 32
+  lr: 0.001
+  lr_decay_gamma: 0.3
+  lr_decay_steps:
+  - 1000
+  - 2000
+  - 3000
+  num_repetitions: 5
+  pool_size: 1024
+  step_range:
+  - 32
+  - 96
+  summary_interval: 250
